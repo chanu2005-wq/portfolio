@@ -1,8 +1,16 @@
 export const certifications = [
   {
+    id: 'fullstack-web',
+    title: 'Full Stack Web Development',
+    issuer: 'Udemy',
+    category: 'Web Development',
+    logo: 'Udemy',
+  },
+  {
     id: 'walmart-forage',
     title: 'Advanced Software Engineering Job Simulation',
-    issuer: 'Walmart Global Tech (Forage)',
+    issuer: 'Walmart Global Tech',
+    issuerFull: 'Walmart Global Tech (Forage)',
     date: 'November 2026',
     category: 'AI / ML',
     logo: 'Walmart',
@@ -10,7 +18,8 @@ export const certifications = [
   {
     id: 'deloitte-forage',
     title: 'Technology Job Simulation',
-    issuer: 'Deloitte (Forage)',
+    issuer: 'Deloitte',
+    issuerFull: 'Deloitte (Forage)',
     date: 'November 2026',
     category: 'Professional',
     logo: 'Deloitte',
@@ -19,7 +28,7 @@ export const certifications = [
     id: 'foundations-of-ai',
     title: 'Foundations of AI',
     issuer: 'Microsoft & AICTE',
-    issuerFull: 'Microsoft & AICTE, Edunet Foundation',
+    issuerFull: 'Microsoft and AICTE (Edunet Foundation)',
     category: 'AI / ML',
     logo: 'Microsoft',
   },
@@ -37,21 +46,7 @@ export const certifications = [
     category: 'AI / ML',
     logo: 'Cisco',
   },
-  {
-    id: 'python-fundamentals',
-    title: 'Fundamentals of Python',
-    issuer: 'Infosys Springboard',
-    category: 'Programming',
-    logo: 'Infosys',
-  },
-  {
-    id: 'fullstack-web',
-    title: 'Full Stack Web Development',
-    issuer: 'Udemy',
-    category: 'Web Development',
-    logo: 'Udemy',
-  },
-];
+]
 
 export const certificationLogos = {
   Walmart: {
@@ -84,12 +79,6 @@ export const certificationLogos = {
     bg: 'rgba(27,168,226,0.08)',
     border: 'rgba(27,168,226,0.2)',
   },
-  Infosys: {
-    text: 'Infosys',
-    color: '#14aade',
-    bg: 'rgba(20,186,222,0.08)',
-    border: 'rgba(20,186,222,0.2)',
-  },
   Udemy: {
     text: 'Udemy',
     color: '#ec5252',
@@ -102,7 +91,7 @@ export const certificationLogos = {
     bg: 'rgba(0,102,204,0.08)',
     border: 'rgba(0,102,204,0.2)',
   },
-};
+}
 
 export const certificationLogoMap = {
   Walmart: { text: 'Walmart', icon: 'ShoppingCart', color: '#0071ce' },
@@ -112,4 +101,4 @@ export const certificationLogoMap = {
   Cisco: { text: 'Cisco', icon: 'Network', color: '#1ba8e2' },
   Infosys: { text: 'Infosys', icon: 'Building2', color: '#14aade' },
   Udemy: { text: 'Udemy', icon: 'BookOpen', color: '#ec5252' },
-};
+}

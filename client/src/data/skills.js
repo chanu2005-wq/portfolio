@@ -1,50 +1,37 @@
 export const skillCategories = [
   {
-    id: 'programming-languages',
-    label: 'Programming Languages',
-    skills: ['Python', 'JavaScript', 'SQL', 'Java (Basic)'],
+    id: 'frontend',
+    label: 'Frontend',
+    skills: ['React.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Responsive Web Design'],
   },
   {
-    id: 'full-stack',
-    label: 'Full-Stack Development',
-    skills: [
-      'React.js', 'Node.js', 'Express.js', 'REST APIs',
-      'JWT Authentication', 'Role-Based Access Control',
-      'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap',
-    ],
+    id: 'backend',
+    label: 'Backend',
+    skills: ['Node.js', 'Express.js', 'REST APIs', 'JWT Authentication', 'RBAC', 'Middleware'],
   },
   {
-    id: 'databases',
-    label: 'Databases',
-    skills: ['MongoDB', 'MySQL'],
+    id: 'languages-databases',
+    label: 'Languages and Databases',
+    skills: ['JavaScript (ES6+)', 'Python', 'SQL', 'Java (Basic)', 'MySQL', 'MongoDB'],
   },
   {
-    id: 'ai-enterprise',
-    label: 'AI and Enterprise Technologies',
-    skills: [
-      'Salesforce Agentforce', 'ServiceNow AI',
-      'Google Gemini API', 'AI Agents', 'Tool Calling',
-    ],
+    id: 'tools',
+    label: 'Tools',
+    skills: ['Git', 'GitHub', 'VS Code', 'Postman', 'Debugging', 'Problem Solving'],
   },
   {
-    id: 'data-science',
-    label: 'Data Science and Machine Learning',
-    skills: [
-      'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib',
-      'Natural Language Processing', 'Feature Engineering', 'Model Evaluation',
-    ],
+    id: 'ai-data',
+    label: 'AI and Data',
+    skills: ['Google Gemini API', 'ImageKit API', 'ServiceNow AI', 'Scikit-learn', 'Pandas', 'NumPy'],
   },
   {
-    id: 'core-cs',
-    label: 'Core Computer Science',
-    skills: [
-      'Data Structures and Algorithms', 'Object-Oriented Programming',
-      'Git', 'GitHub', 'VS Code',
-    ],
+    id: 'fundamentals',
+    label: 'Fundamentals',
+    skills: ['Data Structures and Algorithms', 'Object-Oriented Programming'],
   },
   {
     id: 'familiar-with',
     label: 'Familiar With',
-    skills: ['TensorFlow', 'Deep Learning', 'Docker', 'AWS'],
+    skills: ['TensorFlow', 'Docker', 'AWS'],
   },
 ]

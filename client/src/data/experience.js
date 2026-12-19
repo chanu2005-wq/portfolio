@@ -21,7 +21,7 @@ export const experiences = [
     id: 'edunet',
     role: 'AI/ML Intern',
     company: 'Edunet Foundation',
-    subtitle: 'AICTE–Microsoft Certified',
+    subtitle: 'Edunet Foundation – Foundations of AI (Microsoft and AICTE)',
     period: 'April – May 2025',
     tags: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib'],
     bullets: [

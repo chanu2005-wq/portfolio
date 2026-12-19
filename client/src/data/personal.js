@@ -1,25 +1,25 @@
 // Personal data — resume source of truth
 
 export const personal = {
-  name: 'Chanukya Chandra',
+  name: 'Chilukuri Chanukya Chandra',
   fullName: 'Chilukuri Chanukya Chandra',
-  title: 'Software Engineer | Full-Stack MERN Developer | AI/ML Engineer | AI Agent Developer',
+  title: 'Junior Full Stack Developer',
   location: 'Guntur, Andhra Pradesh, India',
   email: 'chandrachanukya924@gmail.com',
   phone: '9347556958',
   links: {
     linkedin: 'https://linkedin.com/in/chanukya-chandra-chilukuri',
     github: 'https://github.com/chanu2005-wq',
-    leetcode: 'https://leetcode.com/u/chanu397/',
+    leetcode: 'https://leetcode.com/chanukya1209/',
   },
-  summary: `Final-year B.Tech Information Technology student with an 8.35 CGPA, full-stack MERN development experience, and 300+ LeetCode problems solved. Experienced in building secure REST APIs using JWT authentication and role-based access control. Developed and deployed AI agents across two enterprise workflows using Salesforce Agentforce and ServiceNow AI. Strong foundation in Python, JavaScript, SQL, Data Structures and Algorithms, and Object-Oriented Programming.`,
+  summary: `Final-year B.Tech Information Technology student with 8.35 CGPA and experience building, securing and deploying MERN applications. Skilled in REST APIs, JWT authentication, role-based access control and AI integrations. Completed two internships, deployed three full-stack projects, ranked in the top 2% of a national coding contest and solved 300+ LeetCode problems.`,
   heroHeadline: 'Building Intelligent Digital Experiences.',
   heroSubtext: `Software Engineer specializing in full-stack MERN development, AI-powered applications, and enterprise AI agents. Passionate about solving complex problems and building scalable, impactful products.`,
   stats: [
     { value: '300+', label: 'LeetCode Problems Solved' },
-    { value: '2', label: 'Enterprise AI Workflows' },
-    { value: '3', label: 'Featured Full-Stack Projects' },
-    { value: '7', label: 'Professional Certifications' },
+    { value: '2', label: 'Industry Internships' },
+    { value: '3', label: 'Deployed Full-Stack Projects' },
+    { value: 'Top 2%', label: 'National Coding Contest Ranking' },
   ],
   resume: '/ChilukuriChanukyachandra_Resume.pdf',
 }

@@ -1,18 +1,40 @@
 import { motion } from 'framer-motion'
-import { Code2 } from 'lucide-react'
+import { Code2, Trophy, Code } from 'lucide-react'
 
 const achievementData = [
+  {
+    id: 'codequest',
+    platform: 'CodeQuezt #36',
+    count: '#116 / 6,513',
+    label: 'Top 2% Ranking',
+    sublabel: 'National Coding Contest by Naukri Campus',
+    color: '#f59e0b',
+    bgColor: 'rgba(245,158,11,0.06)',
+    borderColor: 'rgba(245,158,11,0.2)',
+    icon: Trophy,
+  },
   {
     id: 'leetcode',
     platform: 'LeetCode',
     count: '300+',
     label: 'Problems Solved',
-    sublabel: 'Difficulty-rated problems',
+    sublabel: 'Across Data Structures and Algorithms',
     color: '#f59e0b',
     bgColor: 'rgba(245,158,11,0.06)',
     borderColor: 'rgba(245,158,11,0.2)',
     icon: Code2,
-    url: 'https://leetcode.com/u/chanu397/',
+    url: 'https://leetcode.com/chanukya1209/',
+  },
+  {
+    id: 'hackathons',
+    platform: 'Hackathons',
+    count: 'Multiple',
+    label: 'Coding Competitions',
+    sublabel: 'Participated in hackathons and coding competitions',
+    color: '#2563eb',
+    bgColor: 'rgba(37,99,235,0.06)',
+    borderColor: 'rgba(37,99,235,0.2)',
+    icon: Code,
   },
 ]
 
@@ -30,9 +52,9 @@ export default function Achievements() {
           className="mb-12"
         >
           <p className="text-xs font-mono text-[#2563EB] tracking-widest uppercase mb-2">// achievements</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#FFFFFF]">DSA / LeetCode Achievements</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#FFFFFF]">Achievements</h2>
           <div className="mt-3 w-12 h-0.5 bg-gradient-to-r from-[#2563EB] to-transparent" />
-          <p className="mt-3 text-[#cbd5e1] text-sm">300+ LeetCode problems solved — difficulty-rated problems across platforms.</p>
+          <p className="mt-3 text-[#cbd5e1] text-sm">Recognitions and competitive programming milestones.</p>
         </motion.div>
 
         <div className="grid sm:grid-cols-1 gap-5 max-w-md mx-auto">
@@ -42,8 +64,8 @@ export default function Achievements() {
               <motion.a
                 key={item.id}
                 href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={item.url ? '_blank' : undefined}
+                rel={item.url ? 'noopener noreferrer' : undefined}
                 aria-label={`${item.platform}: ${item.count} ${item.label}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -59,7 +81,7 @@ export default function Achievements() {
                   style={{ color: item.color }}
                   aria-hidden="true"
                 >
-                  {item.count}
+                  {item.count.startsWith('#') ? item.count.split('/')[0].replace('#', '') : item.count.replace(/\D/g, '')}
                 </div>
 
                 <div className="relative">

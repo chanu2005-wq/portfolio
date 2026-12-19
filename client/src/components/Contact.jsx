@@ -31,7 +31,7 @@ function ContactInfo() {
     {
       icon: Code2,
       label: 'LeetCode',
-      value: 'chanu397',
+      value: 'chanukya1209',
       href: personal.links.leetcode,
       color: '#f59e0b',
     },
