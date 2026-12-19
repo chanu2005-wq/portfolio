@@ -1,0 +1,188 @@
+/* Terminal Loader — dark theme, responsive and isolated styles */
+
+.terminal-loader {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  box-sizing: border-box;
+
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  overflow: hidden;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+/* Terminal Header */
+.terminal-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 38px;
+  padding: 8px 14px;
+  box-sizing: border-box;
+
+  background: #0a0a0a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.window-controls {
+  position: absolute;
+  left: 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.control {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  cursor: default;
+}
+
+.control-close {
+  background: #ef4444;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.2);
+}
+
+.control-minimize {
+  background: #f59e0b;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.2);
+}
+
+.control-maximize {
+  background: #10b981;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2);
+}
+
+.terminal-title {
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Terminal Body */
+.terminal-body {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+
+  padding: 14px;
+  box-sizing: border-box;
+
+  color: #cbd5e1;
+  font-size: clamp(11px, 2vw, 14px);
+  line-height: 1.5;
+}
+
+/* Command Prompt */
+.prompt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.prompt::before {
+  content: "$";
+  color: #2563eb;
+  font-weight: 600;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Typed Text */
+.typed-text {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+
+  color: #ffffff;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Blinking Cursor */
+.cursor {
+  display: inline-block;
+  flex-shrink: 0;
+
+  color: #2563eb;
+  font-weight: 700;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+  .terminal-loader {
+    max-width: 100%;
+    border-radius: 10px;
+  }
+
+  .terminal-header {
+    min-height: 36px;
+    padding: 8px 12px;
+  }
+
+  .window-controls {
+    left: 12px;
+    gap: 5px;
+  }
+
+  .control {
+    width: 10px;
+    height: 10px;
+  }
+
+  .terminal-body {
+    min-height: 52px;
+    padding: 12px;
+  }
+
+  .prompt {
+    gap: 5px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
