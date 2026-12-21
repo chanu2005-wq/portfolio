@@ -19,7 +19,7 @@ export default function Education() {
           <div className="mt-3 w-12 h-0.5 bg-gradient-to-r from-[#2563EB] to-transparent" />
         </motion.div>
 
-        <div className="max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Vignan's Lara Institute of Technology */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}

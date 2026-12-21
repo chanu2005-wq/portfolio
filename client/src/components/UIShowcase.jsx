@@ -13,7 +13,7 @@ const projectIcons = {
 const liveDemoUrls = {
   automate: 'https://automate-coral-nine.vercel.app/',
   "ai-blog": 'https://quick-blog-client-delta-two.vercel.app/',
-  "ai-crm": 'https://ai-crm-dashboard-blond.vercel.app',
+  "ai-crm": 'https://ai-crm-dashboard-blond.vercel.app/',
 };
 
 export default function UIShowcase() {

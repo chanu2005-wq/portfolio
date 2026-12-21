@@ -63,13 +63,13 @@ export default function Hero() {
 
       {/* HERO FOREGROUND CONTENT */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-20 pb-10 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 items-stretch">
           {/* LEFT COLUMN */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="max-w-[560px] space-y-5 lg:text-left"
+            className="flex flex-col justify-center min-w-0 max-w-[560px]"
           >
             {/* Role badge */}
             <motion.div variants={itemVariants}>
@@ -190,7 +190,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex w-full max-w-[520px] flex-col items-center gap-4"
+            className="flex flex-col justify-center min-w-0"
           >
             {/* Name and designation */}
             <div className="text-center">

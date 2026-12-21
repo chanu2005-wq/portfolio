@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Code2, Menu, X, ExternalLink } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import TechText from "./TechText";
 import { personal } from "../data/personal";
 
 const navLinks = [
@@ -81,14 +82,34 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-[72px]">
             {/* Logo / Name Button */}
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => handleNavClick("#home")}
-                className="navbar-brand-button"
-                aria-label="Go to Home"
-              >
-                CHANUKYA CHANDRA
-              </button>
+              <TechText
+                text="CHANUKYA CHANDRA"
+                fontSize={20}
+                fontWeight={600}
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                intro="none"
+                introDuration={2}
+                clickKick
+                guides={false}
+                letterSpacing={-0.05}
+                accentColor="currentColor"
+                reach={200}
+                softness={0.7}
+                lineStyle="dashed"
+                strokeWidth={1.5}
+                speed={1}
+                bounce={0.4}
+                selection
+                labels
+                color="currentColor"
+                align="center"
+                draggable
+                sweep
+                className="h-[44px] w-auto min-w-[180px]"
+              />
             </div>
 
             {/* Desktop Navigation */}
