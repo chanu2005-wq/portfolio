@@ -79,117 +79,117 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[72px]">
-            {/* Logo / Name Button */}
-            <div className="flex items-center gap-2">
-              <TechText
-                text="CHANUKYA CHANDRA"
-                fontSize={20}
-                fontWeight={600}
-                reveal="letter"
-                dashLength={4}
-                dashGap={2}
-                specks={15}
-                intro="none"
-                introDuration={2}
-                clickKick
-                guides={false}
-                letterSpacing={-0.05}
-                accentColor="currentColor"
-                reach={200}
-                softness={0.7}
-                lineStyle="dashed"
-                strokeWidth={1.5}
-                speed={1}
-                bounce={0.4}
-                selection
-                labels
-                color="#FFFFFF"
-                align="center"
-                draggable
-                sweep
-                className="h-[44px] w-auto min-w-[180px]"
-              />
-            </div>
+          <div className="flex items-center justify-between h-[60px]">
+              {/* Group 1: Logo */}
+              <div className="flex items-center gap-2">
+                <TechText
+                  text="CHANUKYA CHANDRA"
+                  fontSize={13}
+                  fontWeight={600}
+                  reveal="letter"
+                  dashLength={4}
+                  dashGap={2}
+                  specks={15}
+                  intro="none"
+                  introDuration={2}
+                  clickKick
+                  guides={false}
+                  letterSpacing={-0.05}
+                  accentColor="currentColor"
+                  reach={200}
+                  softness={0.7}
+                  lineStyle="dashed"
+                  strokeWidth={1.5}
+                  speed={1}
+                  bounce={0.4}
+                  selection
+                  labels
+                  color="#FFFFFF"
+                  align="center"
+                  draggable
+                  sweep
+                  className="h-auto w-auto min-w-[150px]"
+                />
+              </div>
 
-            {/* Desktop Navigation */}
-            <nav
-              className="hidden lg:flex items-center gap-1"
-              aria-label="Main navigation"
-            >
-              {navLinks.map((link) => (
+              {/* Group 2: Desktop Navigation Links */}
+              <nav
+                className="hidden lg-flex items-center gap-2"
+                aria-label="Main navigation"
+              >
+                {navLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(link.href);
+                    }}
+                    className={`px-2 py-1.5 text-sm font-medium rounded-md transition-all duration-200 ${
+                      activeSection === link.href.slice(1)
+                        ? "text-[#2563EB] bg-[#2563EB]/10"
+                        : "text-[#cbd5e1] hover:text-[#2563EB] hover:bg-[#1a1a1a]"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+
+              {/* Group 3: Social Links + CTA */}
+              <div className="flex items-center gap-3">
                 <a
-                  key={link.label}
-                  href={link.href}
+                  href={personal.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="p-1.5 text-[#cbd5e1] hover:text-[#2563EB] transition-colors rounded-md hover:bg-[#1a1a1a]"
+                >
+                  <GithubIcon size={16} />
+                </a>
+
+                <a
+                  href={personal.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="p-1.5 text-[#cbd5e1] hover:text-[#2563EB] transition-colors rounded-md hover:bg-[#1a1a1a]"
+                >
+                  <LinkedinIcon size={16} />
+                </a>
+
+                <a
+                  href={personal.links.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LeetCode profile"
+                  className="p-1.5 text-[#cbd5e1] hover:text-[#f59e0b] transition-colors rounded-md hover:bg-[#1a1a1a]"
+                >
+                  <Code2 size={16} />
+                </a>
+
+                <a
+                  href="#contact"
                   onClick={(e) => {
                     e.preventDefault();
-                    handleNavClick(link.href);
+                    handleNavClick("#contact");
                   }}
-                  className={`px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
-                    activeSection === link.href.slice(1)
-                      ? "text-[#2563EB] bg-[#2563EB]/10"
-                      : "text-[#cbd5e1] hover:text-[#2563EB] hover:bg-[#1a1a1a]"
-                  }`}
+                  className="ml-2 px-3 py-1.5 text-sm font-medium text-white bg-[#2563EB] rounded-lg hover:bg-[#1d4ed8] transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap"
                 >
-                  {link.label}
+                  Let's Connect
+                  <ExternalLink size={11} />
                 </a>
-              ))}
-            </nav>
+              </div>
 
-            {/* Social Links + CTA */}
-            <div className="hidden lg:flex items-center gap-3">
-              <a
-                href={personal.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="p-2 text-[#cbd5e1] hover:text-[#2563EB] transition-colors rounded-md hover:bg-[#1a1a1a]"
+              {/* Mobile Hamburger */}
+              <button
+                className="lg:hidden p-1 text-[#cbd5e1] hover:text-white transition-colors"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
               >
-                <GithubIcon size={18} />
-              </a>
-
-              <a
-                href={personal.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="p-2 text-[#cbd5e1] hover:text-[#2563EB] transition-colors rounded-md hover:bg-[#1a1a1a]"
-              >
-                <LinkedinIcon size={18} />
-              </a>
-
-              <a
-                href={personal.links.leetcode}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LeetCode profile"
-                className="p-2 text-[#cbd5e1] hover:text-[#f59e0b] transition-colors rounded-md hover:bg-[#1a1a1a]"
-              >
-                <Code2 size={18} />
-              </a>
-
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("#contact");
-                }}
-                className="ml-2 px-4 py-2 text-sm font-medium text-white bg-[#2563EB] rounded-lg hover:bg-[#1d4ed8] transition-all duration-200 flex items-center gap-2"
-              >
-                Let's Connect
-                <ExternalLink size={13} />
-              </a>
-            </div>
-
-            {/* Mobile Hamburger */}
-            <button
-              className="lg:hidden p-2 text-[#cbd5e1] hover:text-white transition-colors"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
           </div>
         </div>
       </motion.nav>
