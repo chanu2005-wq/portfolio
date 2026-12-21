@@ -2,15 +2,19 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import rateLimit from 'express-rate-limit';
+import { fileURLToPath } from 'node:url';
+import path from 'path';
 
 import projectRoutes from './routes/projectRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
+import { checkDatabaseConnection } from './config/db.js';
 
-// Load environment variables
-dotenv.config();
+// Load environment variables from project root .env
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -53,8 +57,21 @@ app.use(notFoundHandler);
 // Centralized error handler - must be last
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`);
-});
+async function startServer() {
+  // Verify PostgreSQL connectivity before starting the server
+  const dbResult = await checkDatabaseConnection();
+  if (!dbResult.success) {
+    console.error('Database connection failed:', dbResult.error);
+    console.error('Database connectivity is required to start the server.');
+    process.exit(1);
+  }
+
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`);
+    console.log(`Connected to database: ${dbResult.database} as ${dbResult.user}`);
+  });
+}
+
+startServer();
 
 export default app;

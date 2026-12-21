@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
+import path from 'path';
 
-dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, '..', '..', '.env') });
 
 export const config = {
   port: parseInt(process.env.PORT, 10) || 5000,
@@ -10,4 +11,5 @@ export const config = {
   emailUser: process.env.EMAIL_USER || '',
   emailPass: process.env.EMAIL_PASS || '',
   emailService: process.env.EMAIL_SERVICE || 'gmail',
+  databaseUrl: process.env.DATABASE_URL || '',
 };

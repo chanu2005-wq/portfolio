@@ -4,7 +4,8 @@
  * Sends contact messages via email using Nodemailer (Gmail SMTP).
  * Falls back gracefully when email service is not configured.
  */
-import { sendContactEmail, isConfigured } from './emailService.js';
+import { query } from '../config/db.js';
+import { sendContactEmail } from './emailService.js';
 
 /**
  * Validate and sanitize contact form data.
@@ -34,40 +35,50 @@ export const contactService = {
       return { success: false, error: 'Message is required' };
     }
 
-    // Send email via configured SMTP service
-    const emailResult = await sendContactEmail({ name, email, message });
+    try {
+      const result = await query(
+        `INSERT INTO contacts (name, email, message, email_status)
+         VALUES ($1, $2, $3, 'pending')
+         RETURNING id, name, email, message, email_status, created_at`,
+        [name, email, message]
+      );
 
-    if (!emailResult.success) {
-      // Email service not configured or delivery failed
-      // eslint-disable-next-line no-console
-      console.log('[Contact Submission - Email Failed]', {
-        name,
-        email,
-        message,
-        receivedAt: new Date().toISOString(),
-        error: emailResult.error,
-      });
+      const contactRow = result.rows[0];
+
+      // Send email notification after successful DB insert
+      const emailResult = await sendContactEmail({ name, email, message });
+
+      if (emailResult.success) {
+        // Email sent successfully — mark as sent
+        await query(
+          `UPDATE contacts SET email_status = 'sent' WHERE id = $1`,
+          [contactRow.id]
+        );
+        contactRow.email_status = 'sent';
+      } else {
+        // Email failed — mark as failed but keep the contact record
+        console.error('[Email Send Failed]', {
+          contactId: contactRow.id,
+          error: emailResult.error,
+        });
+        await query(
+          `UPDATE contacts SET email_status = 'failed' WHERE id = $1`,
+          [contactRow.id]
+        );
+        contactRow.email_status = 'failed';
+      }
 
       return {
+        success: true,
+        message: 'Message received successfully',
+        data: contactRow,
+      };
+    } catch (error) {
+      console.error('Database error inserting contact:', error.message);
+      return {
         success: false,
-        error: isConfigured
-          ? 'Failed to send email. Please try again later.'
-          : 'Email service is not configured. Please contact the site owner directly.',
+        error: 'Failed to save contact message. Please try again later.',
       };
     }
-
-    // Email sent successfully
-    // eslint-disable-next-line no-console
-    console.log('[Contact Submission - Email Sent]', {
-      name,
-      email,
-      message,
-      receivedAt: new Date().toISOString(),
-    });
-
-    return {
-      success: true,
-      message: 'Message sent successfully',
-    };
   },
 };
