@@ -104,7 +104,7 @@ export default function Navbar() {
                 bounce={0.4}
                 selection
                 labels
-                color="currentColor"
+                color="#FFFFFF"
                 align="center"
                 draggable
                 sweep
