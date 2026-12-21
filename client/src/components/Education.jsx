@@ -3,8 +3,8 @@ import { GraduationCap, MapPin, Award } from 'lucide-react'
 
 export default function Education() {
   return (
-    <section id="education" className="section-padding bg-[#000000]" aria-label="Education section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="education" className="section-padding bg-[#000000] scroll-mt-16" aria-label="Education section">
+      <div className="w-[calc(100%-48px)] max-w-[1160px] mx-auto">
 
         {/* Section header */}
         <motion.div
@@ -14,12 +14,12 @@ export default function Education() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <p className="text-xs font-mono text-[#2563EB] tracking-widest uppercase mb-2">// education</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#FFFFFF]">Education</h2>
-          <div className="mt-3 w-12 h-0.5 bg-gradient-to-r from-[#2563EB] to-transparent" />
+          <p className="text-center text-xs font-mono text-[#2563EB] tracking-widest uppercase mb-2">// education</p>
+          <h2 className="text-center text-3xl sm:text-4xl font-bold text-[#FFFFFF]">Education</h2>
+          <div className="mx-auto w-12 h-0.5 bg-gradient-to-r from-[#2563EB] to-transparent" />
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Vignan's Lara Institute of Technology */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -28,16 +28,16 @@ export default function Education() {
             transition={{ duration: 0.6 }}
             className="mb-10"
           >
-            <div className="rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[#000000] p-6 sm:p-8 relative overflow-hidden shadow-sm">
+            <div className="rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[#000000] p-6 relative overflow-hidden shadow-sm">
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[rgba(37,99,235,0.2)] to-transparent" />
 
-              <div className="flex items-start gap-5">
+              <div className="flex items-start gap-5 min-h-full">
                 <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563EB]/10 to-[#3B82F6]/10 border border-[rgba(255,255,255,0.1)] flex items-center justify-center flex-shrink-0">
                   <GraduationCap size={24} className="text-[#2563EB]" />
                 </div>
 
                 <div className="flex-1">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+                  <div className="flex flex-col items-start gap-2 mb-3">
                     <div>
                       <h3 className="text-[#FFFFFF] font-bold text-lg leading-tight">Bachelor of Technology (B.Tech)</h3>
                       <p className="text-[#2563EB] font-medium text-sm mt-0.5">Information Technology</p>
@@ -85,16 +85,16 @@ export default function Education() {
             transition={{ duration: 0.6 }}
             className="mb-10"
           >
-            <div className="rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[#000000] p-6 sm:p-8 relative overflow-hidden shadow-sm">
+            <div className="rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[#000000] p-6 relative overflow-hidden shadow-sm">
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[rgba(37,99,235,0.2)] to-transparent" />
 
-              <div className="flex items-start gap-5">
+              <div className="flex items-start gap-5 min-h-full">
                 <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563EB]/10 to-[#3B82F6]/10 border border-[rgba(255,255,255,0.1)] flex items-center justify-center flex-shrink-0">
                   <GraduationCap size={24} className="text-[#2563EB]" />
                 </div>
 
                 <div className="flex-1">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+                  <div className="flex flex-col items-start gap-2 mb-3">
                     <div>
                       <h3 className="text-[#FFFFFF] font-bold text-lg leading-tight">Intermediate</h3>
                       <p className="text-[#2563EB] font-medium text-sm mt-0.5">MPC (Mathematics, Physics, Chemistry)</p>
@@ -133,16 +133,16 @@ export default function Education() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[#000000] p-6 sm:p-8 relative overflow-hidden shadow-sm">
+            <div className="rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[#000000] p-6 relative overflow-hidden shadow-sm">
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[rgba(37,99,235,0.2)] to-transparent" />
 
-              <div className="flex items-start gap-5">
+              <div className="flex items-start gap-5 min-h-full">
                 <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563EB]/10 to-[#3B82F6]/10 border border-[rgba(255,255,255,0.1)] flex items-center justify-center flex-shrink-0">
                   <GraduationCap size={24} className="text-[#2563EB]" />
                 </div>
 
                 <div className="flex-1">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+                  <div className="flex flex-col items-start gap-2 mb-3">
                     <div>
                       <h3 className="text-[#FFFFFF] font-bold text-lg leading-tight">10th Standard</h3>
                       <p className="text-[#2563EB] font-medium text-sm mt-0.5">Secondary School Certificate</p>
