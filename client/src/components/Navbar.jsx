@@ -79,12 +79,12 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-[1054px] mx-auto px-4 min-[1102px]:px-0">
-          <div className="flex items-center justify-between h-[60px]">
+          <div className="flex items-center justify-between h-[64px]">
               {/* Group 1: Logo */}
               <div className="flex items-center gap-2">
                 <TechText
                   text="CHANUKYA CHANDRA"
-                  fontSize={13}
+                  fontSize={16}
                   fontWeight={600}
                   reveal="letter"
                   dashLength={4}
@@ -125,7 +125,7 @@ export default function Navbar() {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className={`px-2 py-1.5 text-sm font-medium rounded-md transition-all duration-200 ${
+                    className={`px-2 py-1.5 text-[14px] font-medium rounded-md transition-all duration-200 ${
                       activeSection === link.href.slice(1)
                         ? "text-[#2563EB] bg-[#2563EB]/10"
                         : "text-[#cbd5e1] hover:text-[#2563EB] hover:bg-[#1a1a1a]"
@@ -174,7 +174,7 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick("#contact");
                   }}
-                  className="ml-2 px-3 py-1.5 text-sm font-medium text-white bg-[#2563EB] rounded-lg hover:bg-[#1d4ed8] transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap"
+                  className="ml-2 px-3 py-1.5 text-[15px] font-medium text-white bg-[#2563EB] rounded-lg hover:bg-[#1d4ed8] transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap"
                 >
                   Let's Connect
                   <ExternalLink size={11} />
@@ -248,7 +248,7 @@ export default function Navbar() {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className={`px-4 py-3 text-sm font-medium rounded-lg transition-all ${
+                    className={`px-4 py-3 text-[14px] font-medium rounded-lg transition-all ${
                       activeSection === link.href.slice(1)
                         ? "text-[#2563EB] bg-[#2563EB]/10"
                         : "text-[#cbd5e1] hover:text-[#2563EB] hover:bg-[#1a1a1a]"
@@ -299,7 +299,7 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick("#contact");
                   }}
-                  className="w-full px-4 py-3 text-sm font-medium text-white bg-[#2563EB] rounded-lg hover:bg-[#1d4ed8] transition-colors text-center"
+                  className="w-full px-4 py-3 text-[15px] font-medium text-white bg-[#2563EB] rounded-lg hover:bg-[#1d4ed8] transition-colors text-center"
                 >
                   Let's Connect
                 </a>

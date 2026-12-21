@@ -52,23 +52,23 @@ export default function Hero() {
       </div>
 
       {/* Hero foreground */}
-      <div className="relative z-10 w-full max-w-[1054px] mx-auto pt-[60px] pb-6 flex items-center min-h-[100svh]">
+      <div className="relative z-10 max-w-[1160px] mx-auto w-[calc(100%-48px)] pt-[60px] pb-6 flex items-center min-h-[100svh]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 gap-x-16 items-center">
           {/* LEFT COLUMN */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="flex flex-col items-start space-y-2 max-w-[430px]"
+            className="flex flex-col items-start gap-[18px] max-w-[480px]"
           >
             {/* Role badge */}
-            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-500/20 bg-black/50 px-4 py-2 font-mono text-[10px] font-medium uppercase tracking-wider text-blue-500 backdrop-blur-sm sm:text-xs">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-500/20 bg-black/50 px-4 py-2 font-mono text-[12px] font-medium uppercase tracking-wider text-blue-500 backdrop-blur-sm sm:text-xs">
               <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-blue-500" />
               Software Engineer · MERN · AI Agents
             </span>
 
             {/* Main heading - 4 lines */}
-            <h1 className="text-[clamp(40px,8.8svh,64px)] leading-[1.1] text-white">
+            <h1 className="text-[clamp(44px,10svh,76px)] leading-[1.08] text-white">
               <span className="text-gradient">Building</span>
               <br />
               <span className="text-[#cbd5e1]">Intelligent</span>
@@ -79,7 +79,7 @@ export default function Hero() {
             </h1>
 
             {/* Introduction paragraph */}
-            <p className="text-[16px] leading-relaxed text-[#cbd5e1] max-w-[430px]">
+            <p className="text-[17px] leading-relaxed text-[#cbd5e1] max-w-[480px]">
               Software Engineer specializing in full-stack MERN development,
               AI-powered applications, and enterprise AI agents. Passionate
               about solving complex problems and building scalable, impactful
@@ -125,7 +125,7 @@ export default function Hero() {
             </div>
 
             {/* Social links */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-sm text-[#cbd5e1]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-[15px] text-[#cbd5e1]">
               <span className="text-xs text-slate-400">Find me on</span>
 
               <a
@@ -173,17 +173,17 @@ export default function Hero() {
           >
             {/* Name and designation */}
             <div className="w-full text-center">
-              <h2 className="break-words text-[26px] font-bold tracking-tight text-white">
+              <h2 className="break-words text-[30px] font-bold tracking-tight text-white">
                 CHANUKYA CHANDRA
               </h2>
 
-              <p className="mt-1 text-[15px] font-medium tracking-wide text-[#cbd5e1]">
+              <p className="mt-1 text-[16px] font-medium tracking-wide text-[#cbd5e1]">
                 AI/ML Engineer · Full-Stack Developer
               </p>
             </div>
 
             {/* Portrait card */}
-            <div className="relative w-full max-w-[415px] p-5">
+            <div className="relative w-full max-w-[440px] p-5">
               {/* Top accent */}
               <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#2563EB]/70 to-transparent" />
 
@@ -199,7 +199,7 @@ export default function Hero() {
                   alt="Portrait of Chanukya Chandra"
                   loading="eager"
                   fetchPriority="high"
-                  className="block h-[398px] w-[372px] object-cover object-center"
+                  className="block h-[clamp(300px,56svh,460px)] w-full object-cover object-center"
                 />
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
