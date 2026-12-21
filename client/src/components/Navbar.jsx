@@ -78,7 +78,7 @@ export default function Navbar() {
             : "bg-[#000000]/90 backdrop-blur-xl"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1054px] mx-auto px-4 min-[1102px]:px-0">
           <div className="flex items-center justify-between h-[60px]">
               {/* Group 1: Logo */}
               <div className="flex items-center gap-2">

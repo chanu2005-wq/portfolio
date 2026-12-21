@@ -25,7 +25,7 @@ export default function Hero() {
     <section
       id="home"
       aria-label="Hero section"
-      className="relative isolate min-h-[90vh] overflow-hidden bg-black"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-black"
       style={{ colorScheme: "dark" }}
     >
       {/* Background animation */}
@@ -52,7 +52,7 @@ export default function Hero() {
       </div>
 
       {/* Hero foreground */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-6 pb-6 sm:px-6 sm:pb-6 lg:px-8 lg:pt-6 lg:pb-6">
+      <div className="relative z-10 w-full max-w-[1054px] mx-auto pt-[60px] pb-6 flex items-center min-h-[100svh]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 gap-x-16 items-center">
           {/* LEFT COLUMN */}
           <motion.div
@@ -68,7 +68,7 @@ export default function Hero() {
             </span>
 
             {/* Main heading - 4 lines */}
-            <h1 className="text-balance text-4xl font-bold leading-[1.12] tracking-tight text-white">
+            <h1 className="text-[clamp(40px,8.8svh,64px)] leading-[1.1] text-white">
               <span className="text-gradient">Building</span>
               <br />
               <span className="text-[#cbd5e1]">Intelligent</span>
@@ -79,7 +79,7 @@ export default function Hero() {
             </h1>
 
             {/* Introduction paragraph */}
-            <p className="max-w-xl text-sm leading-relaxed text-[#cbd5e1] sm:text-base lg:text-lg">
+            <p className="text-[16px] leading-relaxed text-[#cbd5e1] max-w-[430px]">
               Software Engineer specializing in full-stack MERN development,
               AI-powered applications, and enterprise AI agents. Passionate
               about solving complex problems and building scalable, impactful
@@ -183,7 +183,7 @@ export default function Hero() {
             </div>
 
             {/* Portrait card */}
-            <div className="relative w-full max-w-[415px]">
+            <div className="relative w-full max-w-[415px] p-5">
               {/* Top accent */}
               <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#2563EB]/70 to-transparent" />
 
@@ -206,8 +206,8 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* SylbaHero visual */}
-            <div className="h-[180px] w-full overflow-hidden rounded-2xl">
+            {/* SylbaHero visual - absolute background layer, doesn't add height */}
+            <div className="absolute inset-0 pointer-events-none">
               <SylvaHero
                 variant="living-green"
                 headingFont="lexend"
@@ -228,6 +228,8 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
+
+
 
       {/* Scroll indicator */}
       <motion.div
