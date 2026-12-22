@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Home, User, Code2, Monitor, Folder, BookOpen, Mail, ExternalLink } from "lucide-react";
 import TechText from "./TechText";
 import { personal } from "../data/personal";
-import Dock from "./Dock";
+import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { ExternalLink } from "lucide-react";
+import StaggeredMenu from "./StaggeredMenu";
 
 const navLinks = [
   "Home",
@@ -36,31 +37,8 @@ const socials = [
   },
 ];
 
-const dockIcons = {
-  Home,
-  About: User,
-  Skills: Code2,
-  Experience: Monitor,
-  Projects: Folder,
-  Education: BookOpen,
-  Contact: Mail,
-};
-
-const dockItems = navLinks.map(({ label, href }) => {
-  const Icon = dockIcons[label] || Code2;
-  return {
-    label,
-    icon: <Icon size={17} />,
-    link: href,
-    onClick: () => {
-      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-    },
-  };
-});
-
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -80,16 +58,15 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 640);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   const goTo = (event, href) => {
     event.preventDefault();
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const linkColor = (href) =>
+    activeSection === href.slice(1)
+      ? "text-[#2563EB] bg-[#2563EB]/10"
+      : "text-[#cbd5e1] hover:text-[#2563EB] hover:bg-[#1a1a1a]";
 
   return (
     <>
@@ -130,31 +107,22 @@ export default function Navbar() {
             />
           </div>
 
-          {/* Icons + "Let's Connect" between sm and lg */}
-          <div className="md:flex lg:hidden items-center gap-3">
-            {socials.map(({ label, href, Icon, hover }) => (
+          {/* Desktop links */}
+          <div className="hidden items-center gap-1 lg:flex">
+            {navLinks.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${label} profile`}
-                className={`rounded-md p-1.5 text-[#cbd5e1] transition-colors hover:bg-[#1a1a1a] ${hover}`}
+                onClick={(e) => goTo(e, href)}
+                className={`rounded-md px-2 py-1.5 text-sm font-medium transition-colors ${linkColor(href)}`}
               >
-                <Icon size={17} />
+                {label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={(e) => goTo(e, "#contact")}
-              className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2563EB] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1d4edL]"
-            >
-              Let's Connect <ExternalLink size={13} />
-            </a>
           </div>
 
-          {/* Desktop: icons + CTA */}
-          <div className="lg:flex items-center gap-3">
+          {/* Desktop icons + CTA */}
+          <div className="hidden shrink-0 items-center gap-3 lg:flex">
             {socials.map(({ label, href, Icon, hover }) => (
               <a
                 key={label}
@@ -189,27 +157,28 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
-      {/* Dock — always visible, outside <motion.nav> */}
-      <div className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-0 right-0 z-40 pointer-events-none">
-        <Dock
-          items={dockItems.map((item) => ({
-            ...item,
-            active: activeSection === item.link.slice(1),
-          }))}
-          position="bottom"
-          theme="dark"
-          baseItemSize={isMobile ? 38 : 44}
-          magnification={isMobile ? 38 : 60}
-          gap={isMobile ? 4 : 8}
-          panelHeight={isMobile ? 54 : 60}
-          roundness={0.5}
-          accentColor="#2563EB"
-          autoHide={false}
-          showLabels
-          showBadges={false}
-          className="pointer-events-auto mx-auto"
-        />
-      </div>
+      {/* Mobile menu — StaggeredMenu (below lg only) */}
+      <StaggeredMenu
+        position="right"
+        colors={["#1e3fd8", "#2563EB"]}
+        items={navLinks.map(({ label, href }) => ({
+          label,
+          link: href,
+          active: activeSection === href.slice(1),
+        }))}
+        socialItems={socials.map(({ label, href }) => ({
+          label,
+          link: href,
+        }))}
+        displaySocials
+        displayItemNumbering
+        menuButtonColor="#ffffff"
+        openMenuButtonColor="#fff"
+        accentColor="#2563EB"
+        changeMenuColorOnOpen
+        isFixed
+        className="z-[70]"
+      />
     </>
   );
 }

@@ -8,7 +8,7 @@ export default function Skills() {
   const activeCategory = skillCategories.find(c => c.id === activeTab)
 
   return (
-    <section id="skills" className="section-padding bg-[#000000] scroll-mt-16 pb-24" aria-label="Skills section">
+    <section id="skills" className="section-padding bg-[#000000] scroll-mt-16" aria-label="Skills section">
       <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1160px] mx-auto">
 
         {/* Section header */}

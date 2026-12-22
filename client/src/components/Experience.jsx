@@ -4,7 +4,7 @@ import { experiences } from '../data/experience'
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-padding bg-[#000000] scroll-mt-16 pb-24" aria-label="Experience section">
+    <section id="experience" className="section-padding bg-[#000000] scroll-mt-16" aria-label="Experience section">
       <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1160px] mx-auto">
 
         {/* Section header */}

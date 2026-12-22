@@ -48,50 +48,6 @@ export const certifications = [
   },
 ]
 
-export const certificationLogos = {
-  Walmart: {
-    text: 'Walmart',
-    color: '#0071ce',
-    bg: 'rgba(0,113,206,0.08)',
-    border: 'rgba(0,113,206,0.2)',
-  },
-  Deloitte: {
-    text: 'Deloitte',
-    color: '#ff5a00',
-    bg: 'rgba(255,90,0,0.08)',
-    border: 'rgba(255,90,0,0.2)',
-  },
-  Microsoft: {
-    text: 'Microsoft',
-    color: '#00a4ef',
-    bg: 'rgba(0,164,239,0.08)',
-    border: 'rgba(0,164,239,0.2)',
-  },
-  TCS: {
-    text: 'TCS',
-    color: '#009944',
-    bg: 'rgba(0,153,68,0.08)',
-    border: 'rgba(0,153,68,0.2)',
-  },
-  Cisco: {
-    text: 'Cisco',
-    color: '#1ba8e2',
-    bg: 'rgba(27,168,226,0.08)',
-    border: 'rgba(27,168,226,0.2)',
-  },
-  Udemy: {
-    text: 'Udemy',
-    color: '#ec5252',
-    bg: 'rgba(236,82,82,0.08)',
-    border: 'rgba(236,82,82,0.2)',
-  },
-  Edunet: {
-    text: 'Edunet',
-    color: '#0066cc',
-    bg: 'rgba(0,102,204,0.08)',
-    border: 'rgba(0,102,204,0.2)',
-  },
-}
 
 export const certificationLogoMap = {
   Walmart: { text: 'Walmart', icon: 'ShoppingCart', color: '#0071ce' },

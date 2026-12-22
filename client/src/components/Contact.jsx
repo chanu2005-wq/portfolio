@@ -124,7 +124,7 @@ function ContactForm() {
   }
 
   const toastStack = (
-    <div className="fixed bottom-4 right-4 z-[70] flex flex-col items-end gap-2 lg:bottom-28">
+    <div className="fixed bottom-4 right-4 z-[70] flex flex-col items-end gap-2">
       {toasts.map((toast) => (
         <SwipeToast
           key={toast.id}
