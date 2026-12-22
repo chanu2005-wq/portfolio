@@ -227,8 +227,11 @@ export default function Navbar() {
       {/* Mobile menu — StaggeredMenu (below lg only) */}
       <style>{`
         .staggered-menu-header {
-          padding-top: 1rem !important;
+          height: 64px !important;
+          padding-top: 0 !important;
           padding-right: 1.5rem !important;
+          align-items: center !important;
+          justify-content: flex-end !important;
         }
         .staggered-menu-header .sm-logo {
           display: none !important;
