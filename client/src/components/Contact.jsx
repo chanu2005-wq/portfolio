@@ -4,6 +4,7 @@ import { Mail, Code2, Send, AlertCircle, CheckCircle } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './BrandIcons'
 import { personal } from '../data/personal'
 import { api } from '../services/api'
+import SwipeToast from './SwipeToast'
 
 function ContactInfo() {
   const items = [
@@ -72,6 +73,13 @@ function ContactForm() {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [toasts, setToasts] = useState([])
+
+  const addToast = (title, description) => {
+    const id = Date.now()
+    setToasts(prev => [...prev, { id, title, description, open: true }])
+    setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 4000)
+  }
 
   const validate = () => {
     const errs = {}
@@ -105,37 +113,68 @@ function ContactForm() {
     try {
       await api.submitContact({ name: form.name, email: form.email, message: form.message })
       setSubmitted(true)
+      addToast("Message sent", "Thanks, I'll reply soon.")
     } catch (error) {
-      setErrors({ _submit: error.data?.error || 'Failed to send message. Please try again.' })
+      const reason = error.data?.error || 'Failed to send message. Please try again.'
+      setErrors({ _submit: reason })
+      addToast("Message not sent", reason)
     } finally {
       setIsLoading(false)
     }
   }
 
+  const toastStack = (
+    <div className="fixed bottom-4 right-4 z-[70] flex flex-col items-end gap-2 lg:bottom-24">
+      {toasts.map((toast) => (
+        <SwipeToast
+          key={toast.id}
+          title={toast.title}
+          description={toast.description}
+          duration={4000}
+          fuse="bottom"
+          pauseOnHover
+          background="#1c1c1e"
+          color="#fafafa"
+          fuseColor="#2563EB"
+          width={356}
+          radius={12}
+          inline
+          open={toast.open}
+          onClose={() => setToasts((prev) => prev.filter((t) => t.id !== toast.id))}
+        />
+      ))}
+    </div>
+  )
+
   if (submitted) {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center justify-center text-center py-12 px-6 rounded-2xl border border-[#10b981]/30 bg-[#0a0a0a] shadow-sm"
-      >
-        <CheckCircle size={40} className="text-[#10b981] mb-4" />
-        <h3 className="text-[#FFFFFF] font-bold text-lg mb-2">Message Received!</h3>
-        <p className="text-[#cbd5e1] text-sm max-w-xs">
-          Your message has been received. We&apos;ll get back to you shortly.
-        </p>
-        <button
-          onClick={() => { setSubmitted(false); setForm({ name: '', email: '', message: '' }) }}
-          className="mt-5 text-xs text-[#94a3b8] hover:text-[#2563EB] transition-colors underline underline-offset-2"
+      <>
+        {toastStack}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="flex flex-col items-center justify-center text-center py-12 px-6 rounded-2xl border border-[#10b981]/30 bg-[#0a0a0a] shadow-sm"
         >
-          Send another message
-        </button>
-      </motion.div>
+          <CheckCircle size={40} className="text-[#10b981] mb-4" />
+          <h3 className="text-[#FFFFFF] font-bold text-lg mb-2">Message Received!</h3>
+          <p className="text-[#cbd5e1] text-sm max-w-xs">
+            Your message has been received. We&apos;ll get back to you shortly.
+          </p>
+          <button
+            onClick={() => { setSubmitted(false); setForm({ name: '', email: '', message: '' }) }}
+            className="mt-5 text-xs text-[#94a3b8] hover:text-[#2563EB] transition-colors underline underline-offset-2"
+          >
+            Send another message
+          </button>
+        </motion.div>
+      </>
     )
   }
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); handleSubmit(e) }} noValidate className="space-y-4" aria-label="Contact form">
+    <>
+      {toastStack}
+      <form onSubmit={(e) => { e.preventDefault(); handleSubmit(e) }} noValidate className="space-y-4" aria-label="Contact form">
       {errors._submit && (
         <p role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
           <AlertCircle size={12} />
@@ -238,6 +277,7 @@ function ContactForm() {
         </a>
       </p>
     </form>
+    </>
   )
 }
 

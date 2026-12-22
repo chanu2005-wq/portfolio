@@ -5,6 +5,7 @@ import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { personal } from "../data/personal";
 import portraitImage from "../assets/chan.jpeg";
 import MicroSlats from "./ui/MicroSlats";
+import ProfileCard from "./ProfileCard";
 
 const socials = [
   {
@@ -157,30 +158,29 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
             className="mx-auto flex w-full max-w-[440px] flex-col items-center gap-2"
           >
-            <div className="text-center">
-              <h2 className="text-[clamp(24px,6vw,30px)] font-bold tracking-tight text-white">
-                CHANUKYA CHANDRA
-              </h2>
-              <p className="mt-1 text-base font-medium tracking-wide text-[#cbd5e1]">
-                AI/ML Engineer · Full-Stack Developer
-              </p>
-            </div>
-
-            <div className="relative w-full rounded-2xl border border-white/10 bg-black p-5">
-              <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#2563EB]/70 to-transparent" />
-              <p className="mb-3 text-center font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
-                AI Engineering System
-              </p>
-              <div className="relative overflow-hidden rounded-xl">
-                <img
-                  src={portraitImage}
-                  alt="Portrait of Chanukya Chandra"
-                  fetchPriority="high"
-                  className="block h-[clamp(300px,56svh,460px)] w-full object-cover object-top"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
-            </div>
+            <ProfileCard
+              name="Chanukya Chandra"
+              title="AI/ML Engineer · Full-Stack Developer"
+              handle="chanu2005-wq"
+              status="Open to work"
+              contactText="Contact"
+              avatarUrl={portraitImage}
+              holo={0.8}
+              glare={0.5}
+              tiltStrength={12}
+              parallax={8}
+              radius={16}
+              enableTilt
+              intro
+              showUserInfo
+              enableMobileTilt={false}
+              theme="dark"
+              onContactClick={() => {
+                document.querySelector("#contact")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }}
+            />
 
             {/* Shown only on tall screens so it never pushes content down */}
             <p className="hidden text-center font-mono text-xs tracking-[0.2em] text-[#cbd5e1] [@media(min-height:850px)]:block">

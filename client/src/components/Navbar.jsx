@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Code2, Menu, X, ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import { Home, User, Code2, Monitor, Folder, BookOpen, Mail, ExternalLink } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import TechText from "./TechText";
+import StaggeredMenu from "./StaggeredMenu";
+import Dock from "./Dock";
 import { personal } from "../data/personal";
 
 const navLinks = [
@@ -36,9 +38,40 @@ const socials = [
   },
 ];
 
+const staggeredItems = navLinks.map(({ label, href }) => ({
+  label,
+  link: href,
+}));
+
+const staggeredSocials = socials.map(({ label, href }) => ({
+  label,
+  link: href,
+}));
+
+const dockIcons = {
+  Home,
+  About: User,
+  Skills: Code2,
+  Experience: Monitor,
+  Projects: Folder,
+  Education: BookOpen,
+  Contact: Mail,
+};
+
+const dockItems = navLinks.map(({ label, href }) => {
+  const Icon = dockIcons[label] || Code2;
+  return {
+    label,
+    icon: <Icon size={17} />,
+    link: href,
+    onClick: () => {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    },
+  };
+});
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
@@ -67,7 +100,6 @@ export default function Navbar() {
 
   const goTo = (event, href) => {
     event.preventDefault();
-    setMobileOpen(false);
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -135,8 +167,8 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Desktop icons and button */}
-          <div className="hidden shrink-0 items-center gap-1 lg:flex">
+          {/* Desktop icons + CTA */}
+          <div className="hidden shrink-0 items-center gap-3 lg:flex">
             {socials.map(({ label, href, Icon, hover }) => (
               <a
                 key={label}
@@ -152,98 +184,51 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={(e) => goTo(e, "#contact")}
-              className="ml-2 flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2563EB] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8]"
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2563EB] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8]"
             >
               Let's Connect <ExternalLink size={13} />
             </a>
           </div>
-
-          <button
-            type="button"
-            className="p-1 text-[#cbd5e1] hover:text-white lg:hidden"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
         </div>
       </motion.nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] lg:hidden"
-          >
-            <div
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-              onClick={() => setMobileOpen(false)}
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="absolute bottom-0 right-0 top-0 flex w-72 flex-col overflow-y-auto border-l border-white/10 bg-black p-6"
-            >
-              <div className="mb-6 flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#cbd5e1]">
-                  Navigation
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen(false)}
-                  className="p-1 text-[#cbd5e1] hover:text-white"
-                  aria-label="Close menu"
-                >
-                  <X size={20} />
-                </button>
-              </div>
+      {/* Dock — floating bar (lg and up only, shown after scroll) */}
+      {scrolled && (
+        <Dock
+          items={dockItems.map((item) => ({
+            ...item,
+            active: activeSection === item.link.slice(1),
+          }))}
+          position="bottom"
+          theme="dark"
+          baseItemSize={44}
+          magnification={60}
+          panelHeight={60}
+          gap={8}
+          roundness={0.5}
+          accentColor="#2563EB"
+          autoHide={false}
+          showLabels
+          showBadges={false}
+          className="hidden lg:block z-40"
+        />
+      )}
 
-              <div className="flex flex-1 flex-col gap-1">
-                {navLinks.map(({ label, href }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    onClick={(e) => goTo(e, href)}
-                    className={`rounded-lg px-4 py-3 text-sm font-medium ${linkColor(href)}`}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </div>
-
-              <div className="flex flex-col gap-4 border-t border-white/10 pt-6">
-                <div className="flex items-center gap-4">
-                  {socials.map(({ label, href, Icon, hover }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className={`p-2 text-[#cbd5e1] ${hover}`}
-                    >
-                      <Icon size={20} />
-                    </a>
-                  ))}
-                </div>
-                <a
-                  href="#contact"
-                  onClick={(e) => goTo(e, "#contact")}
-                  className="w-full rounded-lg bg-[#2563EB] px-4 py-3 text-center text-sm font-medium text-white hover:bg-[#1d4ed8]"
-                >
-                  Let's Connect
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Mobile menu — StaggeredMenu (below lg only) */}
+      <StaggeredMenu
+        position="right"
+        colors={["#1e3fd8", "#2563EB"]}
+        items={staggeredItems}
+        socialItems={staggeredSocials}
+        displaySocials
+        displayItemNumbering
+        menuButtonColor="#ffffff"
+        openMenuButtonColor="#fff"
+        accentColor="#2563EB"
+        changeMenuColorOnOpen
+        isFixed
+        className="lg:hidden"
+      />
     </>
   );
 }
