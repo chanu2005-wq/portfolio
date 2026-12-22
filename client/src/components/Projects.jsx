@@ -101,8 +101,8 @@ export default function Projects() {
   const rest = projects.filter(p => !p.featured)
 
   return (
-    <section id="projects" className="section-padding bg-[#000000]" aria-label="Projects section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="section-padding bg-[#000000] scroll-mt-16 pb-24" aria-label="Projects section">
+      <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1160px] mx-auto">
 
         {/* Section header */}
         <motion.div

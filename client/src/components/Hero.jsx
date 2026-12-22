@@ -29,7 +29,7 @@ const socials = [
 ];
 
 const button =
-  "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition-all duration-200";
+  "inline-flex items-center gap-2 rounded-xl px-5 py-3 min-h-[44px] text-[15px] font-semibold transition-all duration-200";
 
 export default function Hero() {
   const showProjects = (event) => {
@@ -68,8 +68,8 @@ export default function Hero() {
       </div>
 
       {/* Content, centered in the space below the 64px navbar */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-[calc(100%-48px)] max-w-[1160px] items-center pb-3 pt-16">
-        <div className="grid w-full grid-cols-1 items-center gap-8 py-4 lg:grid-cols-[minmax(0,480px)_minmax(0,440px)] lg:justify-between lg:py-0">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-[calc(100%-48px)] max-w-[1160px] items-center pb-24 pt-16">
+        <div className="grid w-full grid-cols-1 items-center gap-4 pb-8 lg:grid-cols-[minmax(0,480px)_minmax(0,440px)] lg:justify-between lg:py-0">
           {/* Left column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -82,7 +82,7 @@ export default function Hero() {
               Software Engineer · MERN · AI Agents
             </span>
 
-            <h1 className="text-[clamp(44px,10svh,76px)] font-bold leading-[1.08] tracking-tight text-[#cbd5e1]">
+            <h1 className="text-[clamp(40px,8svh,76px)] font-bold leading-[1.08] tracking-tight text-[#cbd5e1]">
               <span className="text-gradient">
                 Building
                 <br />
@@ -156,7 +156,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="mx-auto flex w-full max-w-[440px] flex-col items-center gap-2"
+            className="mx-auto flex w-full max-w-[360px] lg:max-w-full h-[clamp(280px,48svh,460px)] flex-col items-center gap-2"
           >
             <ProfileCard
               name="Chanukya Chandra"

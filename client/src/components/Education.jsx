@@ -3,8 +3,8 @@ import { GraduationCap, MapPin, Award } from 'lucide-react'
 
 export default function Education() {
   return (
-    <section id="education" className="section-padding bg-[#000000] scroll-mt-16" aria-label="Education section">
-      <div className="w-[calc(100%-48px)] max-w-[1160px] mx-auto">
+    <section id="education" className="section-padding bg-[#000000] scroll-mt-16 pb-24" aria-label="Education section">
+      <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1160px] mx-auto">
 
         {/* Section header */}
         <motion.div

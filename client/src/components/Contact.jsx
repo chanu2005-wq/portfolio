@@ -197,7 +197,7 @@ function ContactForm() {
           aria-required="true"
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? 'name-error' : undefined}
-          className="w-full px-4 py-3 rounded-xl border bg-[#000000] text-[#FFFFFF] text-sm placeholder-[#94a3b8] outline-none transition-all duration-200 focus:ring-2 focus:ring-[rgba(37,99,235,0.4)] border-[rgba(255,255,255,0.1)]"
+          className="w-full px-4 py-3 rounded-xl border bg-[#000000] text-[#FFFFFF] text-base placeholder-[#94a3b8] outline-none transition-all duration-200 focus:ring-2 focus:ring-[rgba(37,99,235,0.4)] border-[rgba(255,255,255,0.1)]"
         />
         {errors.name && (
           <p id="name-error" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
@@ -223,7 +223,7 @@ function ContactForm() {
           aria-required="true"
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? 'email-error' : undefined}
-          className="w-full px-4 py-3 rounded-xl border bg-[#000000] text-[#FFFFFF] text-sm placeholder-[#94a3b8] outline-none transition-all duration-200 focus:ring-2 focus:ring-[rgba(37,99,235,0.4)] border-[rgba(255,255,255,0.1)]"
+          className="w-full px-4 py-3 rounded-xl border bg-[#000000] text-[#FFFFFF] text-base placeholder-[#94a3b8] outline-none transition-all duration-200 focus:ring-2 focus:ring-[rgba(37,99,235,0.4)] border-[rgba(255,255,255,0.1)]"
         />
         {errors.email && (
           <p id="email-error" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
@@ -248,7 +248,7 @@ function ContactForm() {
           aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'message-error' : undefined}
-          className="w-full px-4 py-3 rounded-xl border bg-[#000000] text-[#FFFFFF] text-sm placeholder-[#94a3b8] outline-none transition-all duration-200 focus:ring-2 focus:ring-[rgba(37,99,235,0.4)] resize-none border-[rgba(255,255,255,0.1)]"
+          className="w-full px-4 py-3 rounded-xl border bg-[#000000] text-[#FFFFFF] text-base placeholder-[#94a3b8] outline-none transition-all duration-200 focus:ring-2 focus:ring-[rgba(37,99,235,0.4)] resize-none border-[rgba(255,255,255,0.1)]"
         />
         {errors.message && (
           <p id="message-error" role="alert" className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
@@ -283,8 +283,8 @@ function ContactForm() {
 
 export default function Contact() {
   return (
-    <section id="contact" className="section-padding bg-[#000000]" aria-label="Contact section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="section-padding bg-[#000000] scroll-mt-16" aria-label="Contact section">
+      <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1160px] mx-auto">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
