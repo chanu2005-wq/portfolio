@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 import TechText from "./TechText";
 import { personal } from "../data/personal";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { Code2 } from "lucide-react";
 import { ExternalLink } from "lucide-react";
-import StaggeredMenu from "./StaggeredMenu";
 
 const navLinks = [
   "Home",
@@ -156,29 +156,6 @@ export default function Navbar() {
           </div>
         </div>
       </motion.nav>
-
-      {/* Mobile menu — StaggeredMenu (below lg only) */}
-      <StaggeredMenu
-        position="right"
-        colors={["#1e3fd8", "#2563EB"]}
-        items={navLinks.map(({ label, href }) => ({
-          label,
-          link: href,
-          active: activeSection === href.slice(1),
-        }))}
-        socialItems={socials.map(({ label, href }) => ({
-          label,
-          link: href,
-        }))}
-        displaySocials
-        displayItemNumbering
-        menuButtonColor="#ffffff"
-        openMenuButtonColor="#fff"
-        accentColor="#2563EB"
-        changeMenuColorOnOpen
-        isFixed
-        className="z-[70]"
-      />
     </>
   );
 }
