@@ -81,7 +81,7 @@ export default function Navbar() {
           <div className="flex w-[180px] shrink-0 items-center">
             <TechText
               text="CHANUKYA CHANDRA"
-              fontSize={16}
+              fontSize={24}
               fontWeight={600}
               reveal="letter"
               dashLength={4}

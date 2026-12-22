@@ -156,7 +156,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="mx-auto flex w-full max-w-[520px] lg:max-w-full h-[clamp(340px,58svh,540px)] flex-col items-center gap-2"
+            className="mx-auto flex w-full max-w-[600px] lg:max-w-full h-[clamp(400px,60svh,620px)] flex-col items-center gap-2"
           >
             <ProfileCard
               name="Chanukya Chandra"
