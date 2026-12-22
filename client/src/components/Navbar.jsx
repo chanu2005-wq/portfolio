@@ -38,11 +38,6 @@ const socials = [
   },
 ];
 
-const staggeredItems = navLinks.map(({ label, href }) => ({
-  label,
-  link: href,
-}));
-
 const staggeredSocials = socials.map(({ label, href }) => ({
   label,
   link: href,
@@ -107,6 +102,12 @@ export default function Navbar() {
     activeSection === href.slice(1)
       ? "text-[#2563EB] bg-[#2563EB]/10"
       : "text-[#cbd5e1] hover:text-[#2563EB] hover:bg-[#1a1a1a]";
+
+  const staggeredItems = navLinks.map(({ label, href }) => ({
+    label,
+    link: href,
+    active: activeSection === href.slice(1),
+  }));
 
   return (
     <>
@@ -226,20 +227,54 @@ export default function Navbar() {
 
       {/* Mobile menu — StaggeredMenu (below lg only) */}
       <style>{`
+        .staggered-menu-wrapper {
+          z-index: 70 !important;
+        }
+        .staggered-menu-wrapper.fixed-wrapper {
+          z-index: 70 !important;
+        }
         .staggered-menu-header {
           height: 64px !important;
           padding-top: 0 !important;
           padding-right: 1.5rem !important;
           align-items: center !important;
           justify-content: flex-end !important;
+          background: transparent !important;
         }
         .staggered-menu-header .sm-logo {
           display: none !important;
         }
+        .sm-toggle {
+          color: #ffffff !important;
+        }
+        .staggered-menu-panel {
+          background: #000000 !important;
+          border-left: 1px solid rgba(255,255,255,0.1) !important;
+        }
+        .sm-panel-item {
+          color: #cbd5e1 !important;
+        }
+        .sm-panel-item:hover,
+        .sm-panel-item[data-active] {
+          color: #2563EB !important;
+        }
+        .sm-panel-list[data-numbering] .sm-panel-item::after {
+          color: rgba(37,99,235,0.7) !important;
+        }
+        .sm-socials-title {
+          color: rgba(37,99,235,0.7) !important;
+        }
+        .sm-socials-link {
+          color: #cbd5e1 !important;
+          font-family: inherit !important;
+        }
+        .sm-socials-link:hover {
+          color: #2563EB !important;
+        }
       `}</style>
       <StaggeredMenu
         position="right"
-        colors={["#1e3fd8", "#2563EB"]}
+        colors={["#0a0a0a", "#1e3fd8"]}
         items={staggeredItems}
         socialItems={staggeredSocials}
         displaySocials
