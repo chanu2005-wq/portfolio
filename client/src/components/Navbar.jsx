@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Home, User, Code2, Monitor, Folder, BookOpen, Mail, ExternalLink } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import TechText from "./TechText";
@@ -192,29 +192,48 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
-      {/* Dock — floating bar (lg and up only, shown after scroll) */}
-      {scrolled && (
-        <Dock
-          items={dockItems.map((item) => ({
-            ...item,
-            active: activeSection === item.link.slice(1),
-          }))}
-          position="bottom"
-          theme="dark"
-          baseItemSize={44}
-          magnification={60}
-          panelHeight={60}
-          gap={8}
-          roundness={0.5}
-          accentColor="#2563EB"
-          autoHide={false}
-          showLabels
-          showBadges={false}
-          className="hidden lg:block z-40"
-        />
-      )}
+      {/* Dock — floating bar (lg and up only, shown when not on Home) */}
+      <AnimatePresence>
+        {activeSection !== "home" && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="hidden lg:block fixed bottom-4 left-0 right-0 z-40 pointer-events-none"
+          >
+            <Dock
+              items={dockItems.map((item) => ({
+                ...item,
+                active: activeSection === item.link.slice(1),
+              }))}
+              position="bottom"
+              theme="dark"
+              baseItemSize={44}
+              magnification={60}
+              panelHeight={60}
+              gap={8}
+              roundness={0.5}
+              accentColor="#2563EB"
+              autoHide={false}
+              showLabels
+              showBadges={false}
+              className="pointer-events-auto mx-auto"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Mobile menu — StaggeredMenu (below lg only) */}
+      <style>{`
+        .staggered-menu-header {
+          padding-top: 1rem !important;
+          padding-right: 1.5rem !important;
+        }
+        .staggered-menu-header .sm-logo {
+          display: none !important;
+        }
+      `}</style>
       <StaggeredMenu
         position="right"
         colors={["#1e3fd8", "#2563EB"]}
@@ -227,7 +246,7 @@ export default function Navbar() {
         accentColor="#2563EB"
         changeMenuColorOnOpen
         isFixed
-        className="lg:hidden"
+        className="z-[70]"
       />
     </>
   );
