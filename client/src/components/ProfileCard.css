@@ -31,6 +31,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
   gap: 10px;
   padding: 10px;
   border-radius: calc(var(--pc-radius) + 10px);
@@ -44,7 +46,8 @@
 
 .profile-card__tile {
   position: relative;
-  aspect-ratio: 4 / 5;
+  flex: 1;
+  min-height: 0;
   border-radius: var(--pc-radius);
   background: var(--pc-backdrop);
   box-shadow: var(--pc-tile-shadow);
@@ -175,9 +178,9 @@
 
 .profile-card__photo {
   position: absolute;
-  inset: calc(var(--pc-parallax) * -1);
-  width: calc(100% + var(--pc-parallax) * 2);
-  height: calc(100% + var(--pc-parallax) * 2);
+  inset: -16px;
+  width: auto;
+  height: auto;
   object-fit: cover;
   object-position: center top;
   transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0);
@@ -236,6 +239,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
+  height: 64px;
   padding: 6px 20px 8px;
 }
 

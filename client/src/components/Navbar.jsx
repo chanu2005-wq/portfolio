@@ -92,15 +92,17 @@ export default function Navbar() {
               clickKick
               guides={false}
               letterSpacing={-0.05}
-              accentColor="currentColor"
+              color="#FFFFFF"
+              accentColor="#FFFFFF"
+              align="left"
               reach={200}
               softness={0.7}
               lineStyle="dashed"
               strokeWidth={1.5}
               speed={1}
               bounce={0.4}
-              selection
-              labels
+              selection={false}
+              labels={false}
               draggable
               sweep
               className="h-full w-full"
