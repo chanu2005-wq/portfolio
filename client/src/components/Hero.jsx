@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Code2, ChevronDown } from "lucide-react";
 
@@ -32,6 +33,33 @@ const button =
   "inline-flex items-center gap-2 rounded-xl px-5 py-3 min-h-[44px] text-[15px] font-semibold transition-all duration-200";
 
 export default function Hero() {
+  const leftColumnRef = useRef(null);
+  const cardWrapperRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const updateHeight = () => {
+      const isLg = window.innerWidth >= 1024;
+      if (!leftColumnRef.current || !cardWrapperRef.current) return;
+      if (isLg) {
+        cardWrapperRef.current.style.height = `${leftColumnRef.current.offsetHeight}px`;
+      } else {
+        cardWrapperRef.current.style.height = "";
+      }
+    };
+
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(leftColumnRef.current);
+
+    window.addEventListener("resize", updateHeight);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateHeight);
+    };
+  }, []);
+
   const showProjects = (event) => {
     event.preventDefault();
     document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
@@ -72,9 +100,10 @@ export default function Hero() {
 
       {/* Content, centered in the space below the 64px navbar */}
       <div className="relative z-10 mx-auto flex min-h-[100svh] w-[calc(100%-48px)] max-w-[1160px] items-center pb-6 pt-16">
-        <div className="grid w-full grid-cols-1 lg:items-stretch items-center gap-4 pb-8 lg:grid-cols-[minmax(0,480px)_minmax(0,520px)] lg:justify-between lg:py-0">
+        <div className="grid w-full grid-cols-1 items-center gap-4 pb-8 lg:grid-cols-[minmax(0,480px)_minmax(0,520px)] lg:justify-between lg:py-0">
           {/* Left column */}
           <motion.div
+            ref={leftColumnRef}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
@@ -159,32 +188,33 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="relative w-full max-w-[420px] mx-auto lg:mx-0 h-[clamp(320px,60svh,480px)] lg:h-[clamp(420px,66svh,560px)] lg:flex lg:flex-col lg:max-w-[520px] gap-2"
+            className="relative mx-auto w-full max-w-[420px] lg:max-w-[520px] lg:justify-self-end h-[clamp(360px,62svh,480px)] lg:h-auto w-full"
           >
-            <ProfileCard
-              intro={false}
-              className="relative lg:absolute lg:inset-0 lg:w-full lg:h-full"
-              name="Chanukya Chandra"
-              title="AI/ML Engineer · Full-Stack Developer"
-              handle="chanu2005-wq"
-              status="Open to work"
-              contactText="Contact"
-              avatarUrl={portraitImage}
-              holo={0.8}
-              glare={0.5}
-              tiltStrength={12}
-              parallax={8}
-              radius={16}
-              enableTilt
-              showUserInfo
-              enableMobileTilt={false}
-              theme="dark"
-              onContactClick={() => {
-                document.querySelector("#contact")?.scrollIntoView({
-                  behavior: "smooth",
-                });
-              }}
-            />
+            <div ref={cardWrapperRef} className="w-full h-full">
+              <ProfileCard
+                intro={false}
+                name="Chanukya Chandra"
+                title="AI/ML Engineer · Full-Stack Developer"
+                handle="chanu2005-wq"
+                status="Open to work"
+                contactText="Contact"
+                avatarUrl={portraitImage}
+                holo={0.8}
+                glare={0.5}
+                tiltStrength={12}
+                parallax={8}
+                radius={16}
+                enableTilt
+                showUserInfo
+                enableMobileTilt={false}
+                theme="dark"
+                onContactClick={() => {
+                  document.querySelector("#contact")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
+              />
+            </div>
           </motion.div>
         </div>
       </div>
