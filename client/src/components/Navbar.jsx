@@ -78,10 +78,10 @@ export default function Navbar() {
       >
         <div className="mx-auto flex h-16 w-[calc(100%-48px)] max-w-[1160px] items-center justify-between gap-4">
           {/* Logo */}
-          <div className="flex w-[180px] shrink-0 items-center">
+          <a href="#home" className="relative flex h-10 w-[150px] sm:w-[190px] shrink-0 items-center">
             <TechText
               text="CHANUKYA CHANDRA"
-              fontSize={24}
+              fontSize={16}
               fontWeight={600}
               reveal="letter"
               dashLength={4}
@@ -103,9 +103,9 @@ export default function Navbar() {
               labels
               draggable
               sweep
-              className="h-auto w-full"
+              className="h-full w-full"
             />
-          </div>
+          </a>
 
           {/* Desktop links */}
           <div className="hidden items-center gap-1 lg:flex">
