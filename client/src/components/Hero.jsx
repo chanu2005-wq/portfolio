@@ -204,6 +204,7 @@ export default function Hero() {
                 parallax={8}
                 radius={16}
                 enableTilt
+                intro={false}
                 showUserInfo
                 enableMobileTilt={false}
                 theme="dark"
