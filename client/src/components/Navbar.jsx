@@ -104,7 +104,7 @@ export default function Navbar() {
               selection={false}
               labels={false}
               draggable
-              sweep
+              sweep={false}
               className="h-full w-full"
             />
           </a>

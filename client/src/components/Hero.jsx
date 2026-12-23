@@ -67,17 +67,18 @@ export default function Hero() {
         />
       </div>
 
+      {/* Left background panel edge */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-[65%] z-[1] bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+
       {/* Content, centered in the space below the 64px navbar */}
       <div className="relative z-10 mx-auto flex min-h-[100svh] w-[calc(100%-48px)] max-w-[1160px] items-center pb-6 pt-16">
-        {/* Left scrim for heading readability */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-3/5 z-[-1] bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
         <div className="grid w-full grid-cols-1 lg:items-stretch items-center gap-4 pb-8 lg:grid-cols-[minmax(0,480px)_minmax(0,520px)] lg:justify-between lg:py-0">
           {/* Left column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="flex min-w-0 flex-col items-start gap-[18px] lg:justify-center lg:min-h-full"
+            className="flex min-w-0 flex-col items-start gap-[18px]"
           >
             <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-500/20 bg-black/50 px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-blue-500 backdrop-blur-sm">
               <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-blue-500" />
@@ -158,9 +159,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="relative w-full max-w-[420px] mx-auto h-[clamp(320px,60svh,480px)] lg:h-auto lg:flex-1 lg:flex lg:flex-col lg:max-w-[520px] gap-2"
+            className="relative w-full max-w-[420px] mx-auto lg:mx-0 h-[clamp(320px,60svh,480px)] lg:h-[clamp(420px,66svh,560px)] lg:flex lg:flex-col lg:max-w-[520px] gap-2"
           >
             <ProfileCard
+              intro={false}
               className="relative lg:absolute lg:inset-0 lg:w-full lg:h-full"
               name="Chanukya Chandra"
               title="AI/ML Engineer · Full-Stack Developer"
@@ -174,7 +176,6 @@ export default function Hero() {
               parallax={8}
               radius={16}
               enableTilt
-              intro
               showUserInfo
               enableMobileTilt={false}
               theme="dark"
