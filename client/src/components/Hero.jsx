@@ -192,7 +192,6 @@ export default function Hero() {
           >
             <div ref={cardWrapperRef} className="w-full h-full">
               <ProfileCard
-                intro={false}
                 name="Chanukya Chandra"
                 title="AI/ML Engineer · Full-Stack Developer"
                 handle="chanu2005-wq"

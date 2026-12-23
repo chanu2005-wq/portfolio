@@ -37,8 +37,6 @@ portfolio/
 │   │   ├── icons.svg
 │   │   ├── images/         # Place example.png here for portrait
 │   │   └── landing-pages/  # SylvaHero canonical source & assets
-│   │       ├── inner-green-3d.html
-│   │       └── inner-green-assets/
 │   ├── src/
 │   │   ├── assets/
 │   │   ├── components/

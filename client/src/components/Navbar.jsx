@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import TechText from "./TechText";
 import { personal } from "../data/personal";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import { Code2 } from "lucide-react";
+import { Code2, Menu, X } from "lucide-react";
 import { ExternalLink } from "lucide-react";
 
 const navLinks = [
@@ -39,6 +39,7 @@ const socials = [
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -57,6 +58,34 @@ export default function Navbar() {
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const handleClickOutside = (e) => {
+      if (
+        menuOpen &&
+        e.target.closest("[data-menu-panel]") === null &&
+        e.target.closest("[data-menu-button]") === null
+      ) {
+        setMenuOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
 
   const goTo = (event, href) => {
     event.preventDefault();
@@ -146,7 +175,7 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile: just "Connect" button */}
+          {/* Mobile: Connect button + menu button */}
           <div className="lg:hidden items-center gap-1.5">
             <a
               href="#contact"
@@ -155,9 +184,46 @@ export default function Navbar() {
             >
               Connect <ExternalLink size={13} />
             </a>
+            <button
+              data-menu-button
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="flex items-center justify-center w-10 h-10 rounded-lg hover:bg-[#1a1a1a] transition-colors"
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
       </motion.nav>
+
+      {/* Mobile menu panel */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            data-menu-panel
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="fixed top-16 left-0 right-0 z-50 bg-[#000000]/95 backdrop-blur-sm border-b border-white/10"
+          >
+            {navLinks.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className={`block w-full h-12 px-4 py-3 text-sm font-medium transition-colors ${activeSection === href.slice(1) ? "text-[#2563EB] bg-[#2563EB]/10" : "text-[#cbd5e1] hover:bg-[#1a1a1a] hover:text-[#2563EB]"}`}
+              >
+                {label}
+              </a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

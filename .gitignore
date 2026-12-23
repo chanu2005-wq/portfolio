@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 .neon
 .env
+.env*
+!.env.example
